@@ -1,0 +1,19 @@
+const email = "hello@google.com"
+
+function maskEmail(email) {
+  email.indexOf(0, "@");
+  const splitPoint = email.indexOf("@");
+  const username = email.slice(0, splitPoint);
+  const domain = email.slice(splitPoint);
+  const firstLetter = email[0];
+  const lastLetter = email.slice(splitPoint - 1, splitPoint);
+  const mask = email.replace(username, firstLetter + '*'.repeat(username.length - 2) + lastLetter);
+
+  email = mask;
+ 
+  return email;
+
+};
+
+console.log(maskEmail("hello@whatup.com"));
+console.log(maskEmail("apple.pie@example.com"));
